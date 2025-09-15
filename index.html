@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Real Estate Sales Funnel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #073B4C;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .kpi-number {
+            font-weight: 900;
+            color: #118AB2;
+        }
+        .section-title {
+            font-weight: 700;
+            color: #073B4C;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #118AB2, #06D6A0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .line {
+            height: 2px;
+            background: linear-gradient(to right, #06D6A0, #118AB2);
+            width: 80%;
+            margin: 1.5rem auto;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #4A5568;
+            margin-bottom: 0.25rem;
+        }
+        .input-group input {
+            border: 1px solid #E2E8F0;
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+            font-size: 1rem;
+            background-color: #F9FAFB;
+        }
+        .chat-container {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            gap: 0.5rem;
+        }
+        .chat-input input {
+            flex: 1;
+        }
+        .message {
+            margin-bottom: 0.75rem;
+            max-width: 80%;
+        }
+        .message.user {
+            margin-left: auto;
+            background-color: #118AB2;
+            color: white;
+            border-radius: 0.75rem;
+            padding: 0.5rem 1rem;
+            text-align: right;
+        }
+        .message.bot {
+            background-color: #F8F9FA;
+            color: #073B4C;
+            border-radius: 0.75rem;
+            padding: 0.5rem 1rem;
+            text-align: left;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-black section-title mb-2">AI-Powered Real Estate Sales Funnel</h1>
+            <p class="text-lg md:text-xl text-gray-500">Revolutionizing Lead Conversion in the Mexican PropTech Market</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-3 card text-center">
+                <h2 class="section-title text-2xl mb-4">The Problem: Lost Leads & Wasted Time</h2>
+                <p class="max-w-3xl mx-auto mb-6">Real estate is a speed game. Every minute that passes after a lead comes in, the chance of conversion drops dramatically. Manual processes are simply too slow to keep up.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <p class="text-6xl md:text-8xl kpi-number">88%</p>
+                        <p class="text-lg font-medium text-gray-600">of leads are lost if not contacted within the first 5 minutes.</p>
+                    </div>
+                    <div class="chart-container h-64 md:h-auto">
+                        <canvas id="leadLossChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 card">
+                <h2 class="section-title text-2xl mb-4">The Opportunity: A High-Value Market</h2>
+                <p class="mb-6">The Mexican real estate market is a high-growth, high-ticket niche. While many industries could benefit from AI automation, PropTech offers a massive, addressable market with clear and tangible ROI.</p>
+                <div class="chart-container h-80 md:h-[450px]">
+                    <canvas id="marketOpportunityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="lg:col-span-1 card flex flex-col justify-center text-center">
+                <h2 class="section-title text-2xl mb-4">The Prize</h2>
+                <p class="text-sm text-gray-500 uppercase">Mexican PropTech Market Size</p>
+                <p class="text-6xl font-black gradient-text my-2">$60B</p>
+                <p class="text-sm text-gray-500 uppercase">Serviceable Addressable Market (AI for Real Estate SMEs)</p>
+                <p class="text-4xl font-black gradient-text my-2">$25M+</p>
+                <p class="text-sm text-gray-500">Annually from a fraction of Mexican real estate agencies.</p>
+            </div>
+
+            <div class="lg:col-span-3 card">
+                <h2 class="section-title text-2xl mb-6 text-center">The Solution: The 3 Agents + The "Mentor" Twist</h2>
+                <p class="text-center max-w-4xl mx-auto mb-8">Our tiered suite of AI agents automates the entire sales funnel. But our true differentiator is the "Mentor" — a proprietary AI that turns every agent into a top performer, a feature no one else has. </p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                    <div id="vigilanteCard" class="border-2 border-dashed border-gray-200 rounded-lg p-6 cursor-pointer hover:bg-gray-50 transition-colors duration-200">
+                        <h3 class="font-bold text-xl text-[#118AB2] mb-2">Vigilante</h3>
+                        <p class="text-sm">24/7 Lead Capture & Qualification</p>
+                        <p class="text-xs text-gray-500 mt-2">$99/mo</p>
+                    </div>
+                    <div id="coordinadorCard" class="border-2 border-dashed border-gray-300 rounded-lg p-6 cursor-pointer hover:bg-gray-50 transition-colors duration-200">
+                        <h3 class="font-bold text-xl text-[#06D6A0] mb-2">Coordinador</h3>
+                        <p class="text-sm">Vigilante + Automated Scheduling</p>
+                        <p class="text-xs text-gray-500 mt-2">$249/mo</p>
+                    </div>
+                    <div id="cerradorCard" class="border-2 border-dashed border-gray-400 rounded-lg p-6 cursor-pointer hover:bg-gray-50 transition-colors duration-200">
+                        <h3 class="font-bold text-xl text-[#FF6B6B] mb-2">Cerrador</h3>
+                        <p class="text-sm">Full Suite + Post-Sale Nurturing</p>
+                        <p class="text-xs text-gray-500 mt-2">Commission-based</p>
+                    </div>
+                    <div class="bg-blue-50 border-2 border-[#118AB2] rounded-lg p-6">
+                        <h3 class="font-bold text-xl text-[#118AB2] mb-2">The Mentor</h3>
+                        <p class="text-sm font-bold">The Mind-Blowing Twist</p>
+                        <p class="text-xs text-gray-500 mt-2">AI-powered sales coach with predictive lead analysis and real-time conversation suggestions.</p>
+                    </div>
+                </div>
+                <div id="agent-explainer" class="mt-6 p-4 rounded-lg bg-gray-100 hidden">
+                    <h3 class="font-bold text-lg mb-2 text-center text-[#073B4C]">Why this Agent is a Game-Changer ✨</h3>
+                    <div id="explainer-text" class="text-gray-700 text-sm leading-relaxed"></div>
+                    <div id="loading-explainer" class="text-center text-sm text-gray-500 mt-4 hidden">
+                        Loading...
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 card">
+                <h2 class="section-title text-2xl mb-4">Financials: The Ask</h2>
+                <p class="mb-6">We are seeking **$250,000 USD** to launch the full MVP and prove our model. This capital is a strategic investment to reach key milestones for a successful Series A round.</p>
+                <div class="chart-container h-80 md:h-[450px]">
+                    <canvas id="fundingChart"></canvas>
+                </div>
+            </div>
+
+            <div class="lg:col-span-1 card flex flex-col justify-between">
+                <h2 class="section-title text-2xl mb-4">Valuation & Dilution</h2>
+                <div class="text-center">
+                    <p class="text-sm text-gray-500 uppercase">Pre-Money Valuation</p>
+                    <p class="text-4xl font-black gradient-text my-2">$1.75M</p>
+                    <div class="line"></div>
+                    <p class="text-sm text-gray-500 uppercase">Our Ask</p>
+                    <p class="text-4xl font-black gradient-text my-2">$250K</p>
+                    <div class="line"></div>
+                    <p class="text-sm text-gray-500 uppercase">For a fair dilution of</p>
+                    <p class="text-5xl font-black gradient-text my-2">12.5%</p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 card text-center">
+                <h2 class="section-title text-2xl mb-4">Why Us?</h2>
+                <p class="max-w-3xl mx-auto mb-6">Our founder's story isn't just an anecdote—it's market validation. The initial MVP was built for $0, proving a "hustle" mentality and a deep understanding of the problem. A single Instagram post generated over 20 interested parties and a direct investment offer. This is not just a company; it is a validated passion project ready to scale. </p>
+            </div>
+            
+            <div class="lg:col-span-3 card mt-8">
+                <h2 class="section-title text-2xl mb-4 text-center">See Your ROI with our AI Calculator ✨</h2>
+                <p class="text-center text-sm text-gray-500 mb-6">Enter your agency's metrics below to see your potential earnings with our AI Agents. </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="input-group">
+                        <label for="monthlyLeads">Monthly Leads (Number)</label>
+                        <input type="number" id="monthlyLeads" value="100" class="rounded-md">
+                    </div>
+                    <div class="input-group">
+                        <label for="currentConversion">Current Conversion Rate (%)</label>
+                        <input type="number" id="currentConversion" value="5" class="rounded-md">
+                    </div>
+                    <div class="input-group">
+                        <label for="avgCommission">Average Commission per Sale ($)</label>
+                        <input type="number" id="avgCommission" value="2500" class="rounded-md">
+                    </div>
+                </div>
+                <div class="text-center my-6">
+                    <button id="calculateROI" class="bg-[#118AB2] text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-opacity-90 transition-colors duration-200">
+                        Calculate ROI ✨
+                    </button>
+                </div>
+                <div id="roi-results" class="mt-6 p-4 rounded-lg bg-gray-100 hidden">
+                    <h3 class="font-bold text-lg mb-2 text-center text-[#073B4C]">Potential Annual ROI with AI Agents</h3>
+                    <div id="results-text" class="text-gray-700 text-sm leading-relaxed"></div>
+                    <div id="loading-indicator" class="text-center text-sm text-gray-500 mt-4 hidden">
+                        Calculating...
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 card mt-8">
+                <h2 class="section-title text-2xl mb-4 text-center">Simulador de Cliente Potencial ✨</h2>
+                <p class="text-center text-sm text-gray-500 mb-6">Interactúa con nuestro agente de IA para ver cómo calificaría a un cliente potencial en tiempo real.</p>
+                <div class="chat-container bg-white rounded-lg shadow-inner">
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="message bot">
+                            <p>¡Hola! Gracias por tu interés. ¿En qué tipo de propiedad estás interesado?</p>
+                        </div>
+                    </div>
+                    <div class="chat-input border-t border-gray-200">
+                        <input type="text" id="userInput" placeholder="Escribe tu mensaje..." class="rounded-full px-4 py-2 border-2 border-gray-300 focus:outline-none focus:border-[#118AB2]">
+                        <button id="sendMessage" class="bg-[#118AB2] text-white px-6 py-2 rounded-full font-bold shadow-lg hover:bg-opacity-90 transition-colors duration-200">
+                            Enviar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+        <footer class="text-center mt-12 py-6 border-t">
+            <p class="text-gray-500 text-sm">Pitch Deck Foundation | Market Validation & Value Proposition</p>
+        </footer>
+    </div>
+
+<script>
+    const wrapLabel = (label, maxWidth) => {
+        if (typeof label !== 'string' || label.length <= maxWidth) {
+            return label;
+        }
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        for (const word of words) {
+            if ((currentLine + ' ' + word).trim().length > maxWidth && currentLine.length > 0) {
+                lines.push(currentLine);
+                currentLine = word;
+            } else {
+                currentLine = (currentLine + ' ' + word).trim();
+            }
+        }
+        if (currentLine.length > 0) {
+            lines.push(currentLine);
+        }
+        return lines;
+    };
+
+    const tooltipTitleCallback = (tooltipItems) => {
+        const item = tooltipItems[0];
+        let label = item.chart.data.labels[item.dataIndex];
+        return Array.isArray(label) ? label.join(' ') : label;
+    };
+
+    const commonTooltipOptions = {
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: tooltipTitleCallback
+                }
+            }
+        }
+    };
+    
+    const colors = {
+        primary: '#118AB2',
+        secondary: '#06D6A0',
+        accent: '#FFD166',
+        danger: '#FF6B6B',
+        dark: '#073B4C',
+        light: '#F8F9FA'
+    };
+
+    const leadLossData = {
+        labels: ['Lost Leads (88%)', 'Contacted Leads (12%)'],
+        datasets: [{
+            label: 'Lead Response Efficiency',
+            data: [88, 12],
+            backgroundColor: [colors.danger, colors.secondary],
+            borderColor: colors.light,
+            borderWidth: 4,
+            hoverOffset: 4
+        }]
+    };
+    const leadLossCtx = document.getElementById('leadLossChart').getContext('2d');
+    new Chart(leadLossCtx, {
+        type: 'doughnut',
+        data: leadLossData,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+                tooltip: {
+                    callbacks: {
+                        title: (tooltipItems) => {
+                             return tooltipItems[0].label;
+                        }
+                    }
+                }
+            },
+            cutout: '60%'
+        }
+    });
+
+    const marketLabels = ['Real Estate', 'Restaurants & Cafes', 'Private Healthcare', 'Boutique Retail'].map(label => wrapLabel(label, 16));
+    const marketOpportunityData = {
+        labels: marketLabels,
+        datasets: [{
+            label: 'Annual Market Potential for AI Automation (USD)',
+            data: [25000000, 12000000, 9000000, 7000000],
+            backgroundColor: [colors.primary, colors.secondary, colors.accent, colors.danger],
+            borderColor: colors.dark,
+            borderWidth: 1,
+            barThickness: 'flex',
+            maxBarThickness: 50,
+        }]
+    };
+    const marketOpportunityCtx = document.getElementById('marketOpportunityChart').getContext('2d');
+    new Chart(marketOpportunityCtx, {
+        type: 'bar',
+        data: marketOpportunityData,
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            ...commonTooltipOptions,
+            plugins: {
+                ...commonTooltipOptions.plugins,
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Estimated Annual Market Value per SME Sector in Mexico'
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + (value / 1000000) + 'M';
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    const fundingData = {
+        labels: ['Product Development', 'Operations', 'Marketing', 'Contingency'],
+        datasets: [{
+            label: 'Use of Funds ($250,000)',
+            data: [120000, 60000, 50000, 20000],
+            backgroundColor: [
+                colors.primary,
+                colors.secondary,
+                colors.accent,
+                colors.danger
+            ],
+            hoverOffset: 4
+        }]
+    };
+    const fundingCtx = document.getElementById('fundingChart').getContext('2d');
+    new Chart(fundingCtx, {
+        type: 'pie',
+        data: fundingData,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            ...commonTooltipOptions,
+            plugins: {
+                ...commonTooltipOptions.plugins,
+                legend: {
+                    position: 'bottom'
+                },
+                title: {
+                    display: true,
+                    text: 'Use of Funds Breakdown'
+                }
+            }
+        }
+    });
+
+    const monthlyLeadsInput = document.getElementById('monthlyLeads');
+    const currentConversionInput = document.getElementById('currentConversion');
+    const avgCommissionInput = document.getElementById('avgCommission');
+    const calculateButton = document.getElementById('calculateROI');
+    const resultsDiv = document.getElementById('roi-results');
+    const resultsText = document.getElementById('results-text');
+    const loadingIndicator = document.getElementById('loading-indicator');
+
+    const agentCards = {
+        vigilante: document.getElementById('vigilanteCard'),
+        coordinador: document.getElementById('coordinadorCard'),
+        cerrador: document.getElementById('cerradorCard')
+    };
+    const explainerDiv = document.getElementById('agent-explainer');
+    const explainerText = document.getElementById('explainer-text');
+    const loadingExplainer = document.getElementById('loading-explainer');
+
+    const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=';
+
+    const calculateROI = async () => {
+        const monthlyLeads = parseFloat(monthlyLeadsInput.value);
+        const currentConversion = parseFloat(currentConversionInput.value) / 100;
+        const avgCommission = parseFloat(avgCommissionInput.value);
+
+        if (isNaN(monthlyLeads) || isNaN(currentConversion) || isNaN(avgCommission) || monthlyLeads <= 0) {
+            resultsText.textContent = 'Please enter valid numbers for all fields.';
+            resultsDiv.classList.remove('hidden');
+            return;
+        }
+
+        resultsDiv.classList.remove('hidden');
+        loadingIndicator.classList.remove('hidden');
+        resultsText.textContent = '';
+        calculateButton.disabled = true;
+
+        const systemPrompt = `
+            You are a financial analyst specializing in ROI for B2B SaaS in the real estate sector. Your task is to calculate the potential annual ROI for a real estate agency using our AI automation products: Vigilante, Coordinador, and Cerrador.
+
+            Use the following data:
+            - **Current Metrics:**
+              - Monthly Leads: ${monthlyLeads}
+              - Current Conversion Rate: ${currentConversion * 100}%
+              - Average Commission per Sale: $${avgCommission}
+
+            - **Our Product Tiers:**
+              - **Vigilante:**
+                - Monthly Cost: $99
+                - Estimated Conversion Rate Increase: +5% absolute points (e.g., if current is 5%, new is 10%)
+              - **Coordinador:**
+                - Monthly Cost: $249
+                - Estimated Conversion Rate Increase: +10% absolute points
+              - **Cerrador:**
+                - Monthly Cost: 1% of the total commission from sales attributed to the agent
+                - Estimated Conversion Rate Increase: +25% absolute points
+
+            - **Calculation Logic:**
+              - Calculate current monthly revenue: (Monthly Leads * Current Conversion Rate * Average Commission per Sale)
+              - Calculate new monthly revenue for each tier: (Monthly Leads * New Conversion Rate * Average Commission per Sale)
+              - Calculate additional monthly revenue for each tier: (New Monthly Revenue - Current Monthly Revenue)
+              - Calculate annual revenue increase for each tier: (Additional Monthly Revenue * 12)
+              - Calculate annual cost for each tier: (Monthly Cost * 12) or 1% of total new revenue for Cerrador
+              - Calculate annual ROI (Annual Revenue Increase - Annual Cost)
+
+            - **Output format:**
+              - Provide a clear, concise paragraph explaining the base metrics.
+              - For each tier, present the calculated Annual ROI in a simple, easy-to-read format. State the new conversion rate, the estimated annual revenue increase, the annual cost, and the final ROI.
+              - Use bullet points for each tier.
+              - **Do not use any currency symbols or commas. Just the numbers.**
+              - Respond in English.
+        `;
+
+        const payload = {
+            contents: [{ parts: [{ text: `Calculate the ROI for a real estate agency with the following metrics: Monthly Leads: ${monthlyLeads}, Current Conversion Rate: ${currentConversion * 100}%, Average Commission: $${avgCommission}.` }] }],
+            systemInstruction: {
+                parts: [{ text: systemPrompt }]
+            }
+        };
+
+        try {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+            
+            const result = await response.json();
+            const aiText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (aiText) {
+                resultsText.innerHTML = aiText.replace(/\n/g, '<br>');
+            } else {
+                resultsText.textContent = 'Sorry, could not generate a report. Please try again.';
+            }
+
+        } catch (error) {
+            console.error('Gemini API Error:', error);
+            resultsText.textContent = 'An error occurred while calculating the ROI. Check the console for details.';
+        } finally {
+            loadingIndicator.classList.add('hidden');
+            calculateButton.disabled = false;
+        }
+    };
+
+    calculateButton.addEventListener('click', calculateROI);
+
+    const initialMetricsPrompt = `Based on the provided values, here's a breakdown of your current annual performance:
+    - **Current Annual Leads:** ${parseFloat(monthlyLeadsInput.value) * 12}
+    - **Current Annual Sales:** ${parseFloat(monthlyLeadsInput.value) * (parseFloat(currentConversionInput.value) / 100) * 12}
+    - **Current Annual Revenue:** $${(parseFloat(monthlyLeadsInput.value) * (parseFloat(currentConversionInput.value) / 100) * parseFloat(avgCommissionInput.value) * 12).toLocaleString()}
+
+    Now, let's see how our AI Agents can transform these numbers.
+    `;
+    
+    resultsText.innerHTML = initialMetricsPrompt;
+    resultsDiv.classList.remove('hidden');
+
+    const explainAgent = async (agentName, monthlyCost, valueProp) => {
+        explainerDiv.classList.remove('hidden');
+        explainerText.textContent = '';
+        loadingExplainer.classList.remove('hidden');
+
+        const systemPrompt = `
+            You are a product evangelist and sales expert for an AI company. Your task is to provide a compelling, detailed explanation of the value proposition of a specific AI agent for a real estate agency. Focus on the benefits of the agent, how it solves a specific business problem, and the ROI it provides. Use a professional, persuasive, and clear tone. Be concise and use bullet points to highlight key benefits. The explanation should be in English.
+        `;
+
+        const userPrompt = `Explain the value of the "${agentName}" agent. Its key features are: ${valueProp}. Its monthly cost is $${monthlyCost}.`;
+
+        const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }],
+            systemInstruction: {
+                parts: [{ text: systemPrompt }]
+            }
+        };
+
+        try {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+            
+            const result = await response.json();
+            const aiText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (aiText) {
+                explainerText.innerHTML = aiText.replace(/\n/g, '<br>');
+            } else {
+                explainerText.textContent = 'Sorry, could not generate a report. Please try again.';
+            }
+        } catch (error) {
+            console.error('Gemini API Error:', error);
+            explainerText.textContent = 'An error occurred. Check the console for details.';
+        } finally {
+            loadingExplainer.classList.add('hidden');
+        }
+    };
+
+    agentCards.vigilante.addEventListener('click', () => {
+        explainAgent('Vigilante', '99', '24/7 lead capture and qualification, instant first response.');
+    });
+
+    agentCards.coordinador.addEventListener('click', () => {
+        explainAgent('Coordinador', '249', 'Vigilante\'s features plus automated scheduling of property tours and follow-up emails.');
+    });
+
+    agentCards.cerrador.addEventListener('click', () => {
+        explainAgent('Cerrador', 'Commission-based', 'Full-suite automation, lead nurturing, and AI-driven post-sale follow-up.');
+    });
+
+
+    const chatMessages = document.getElementById('chatMessages');
+    const userInput = document.getElementById('userInput');
+    const sendMessageButton = document.getElementById('sendMessage');
+    const chatHistory = [{
+        role: "user",
+        parts: [{
+            text: "You are an interested real estate lead in Mexico. You are a potential buyer, and you are curious about the properties the agent represents. Ask questions about properties, location, prices, and the buying process. Your tone is polite but inquisitive. Do not break character. Do not talk about your function as an AI. Keep your responses short and natural, like a real person chatting. You'll be chatting with a user who is testing an AI agent. The user will be roleplaying as a real estate agent. The conversation should start with you, the lead, asking a general question about a property."
+        }]
+    }, {
+        role: "model",
+        parts: [{
+            text: "¡Hola! Vi un anuncio sobre una propiedad en venta. ¿Podrías darme más información? Estoy buscando algo en la Ciudad de México."
+        }]
+    }];
+    
+    const API_CHAT_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=`;
+
+    const appendMessage = (sender, text) => {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message', sender);
+        messageDiv.textContent = text;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+
+    const handleChat = async () => {
+        const userMessage = userInput.value.trim();
+        if (userMessage === '') return;
+
+        appendMessage('user', userMessage);
+        userInput.value = '';
+        sendMessageButton.disabled = true;
+
+        chatHistory.push({
+            role: "user",
+            parts: [{
+                text: userMessage
+            }]
+        });
+
+        const loadingMessage = document.createElement('div');
+        loadingMessage.classList.add('message', 'bot');
+        loadingMessage.textContent = '...';
+        chatMessages.appendChild(loadingMessage);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+            const response = await fetch(API_CHAT_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    contents: chatHistory
+                })
+            });
+
+            if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+            
+            const result = await response.json();
+            const aiText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            chatMessages.removeChild(loadingMessage);
+
+            if (aiText) {
+                appendMessage('bot', aiText);
+                chatHistory.push({
+                    role: "model",
+                    parts: [{
+                        text: aiText
+                    }]
+                });
+            } else {
+                appendMessage('bot', 'Lo siento, no pude generar una respuesta. Por favor, intenta de nuevo.');
+            }
+
+        } catch (error) {
+            console.error('Chat API Error:', error);
+            chatMessages.removeChild(loadingMessage);
+            appendMessage('bot', 'Hubo un error en la conexión. Por favor, inténtalo más tarde.');
+        } finally {
+            sendMessageButton.disabled = false;
+            userInput.focus();
+        }
+    };
+
+    sendMessageButton.addEventListener('click', handleChat);
+    userInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            handleChat();
+        }
+    });
+
+</script>
+</body>
+</html>
